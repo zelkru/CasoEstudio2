@@ -21,12 +21,14 @@ function MostrarMenu(): void
     echo <<<'HTML'
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container">
-        <a class="navbar-brand" href="Menu.php">Alquiler de Casas</a>
+        <a class="navbar-brand" href="../Inicio/Menu.php">Alquiler de Casas</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navegacionPrincipal" aria-controls="navegacionPrincipal" aria-expanded="false" aria-label="Mostrar navegación">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navegacionPrincipal">
             <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="../Consultar/Consulta.php">Consulta de casas</a>
+                <a class="nav-link" href="../Alquilar/Alquilar.php">Alquiler de casas</a>
             </div>
         </div>
     </div>
