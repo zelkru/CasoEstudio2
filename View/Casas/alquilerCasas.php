@@ -75,6 +75,6 @@ $mensajeError = $mensajesResultado[$resultado] ?? null;
     <?php MostrarFooter(); ?>
     <?php IncluirJS(); ?>
     <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.21.0/dist/jquery.validate.min.js"></script>
-    <script src="../assets/js/alquilar.js"></script>
+    <script src="../assets/js/alquilerCasas.js"></script>
 </body>
 </html>

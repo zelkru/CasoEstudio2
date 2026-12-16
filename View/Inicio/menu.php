@@ -11,8 +11,8 @@ require_once __DIR__ . '/../layout.php';
                 <h1 class="display-5 fw-bold">Sistema de alquiler de casas</h1>
                 <p class="col-md-9 fs-5">Seleccione una opción para consultar las casas disponibles o registrar un alquiler.</p>
                 <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-primary btn-lg" href="../Consultar/Consulta.php">Consultar casas</a>
-                    <a class="btn btn-outline-primary btn-lg" href="../Alquilar/Alquilar.php">Alquilar una casa</a>
+                    <a class="btn btn-primary btn-lg" href="../Casas/consultaCasas.php">Consultar casas</a>
+                    <a class="btn btn-outline-primary btn-lg" href="../Casas/alquilerCasas.php">Alquilar una casa</a>
                 </div>
             </div>
         </div>

@@ -1,5 +1,5 @@
 <?php
 
-    header("Location: View/Inicio/Menu.php");
+    header("Location: View/Inicio/menu.php");
     exit();
 

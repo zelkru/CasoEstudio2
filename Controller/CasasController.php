@@ -10,9 +10,9 @@ if (isset($_POST['btnAlquilar']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
     );
 
     if ($estadoAlquiler === 'ALQUILADA') {
-        header('Location: ../View/Consultar/Consulta.php?alquiler=exitoso');
+        header('Location: ../View/Casas/consultaCasas.php?alquiler=exitoso');
     } else {
-        header('Location: ../View/Alquilar/Alquilar.php?resultado=' . urlencode($estadoAlquiler));
+        header('Location: ../View/Casas/alquilerCasas.php?resultado=' . urlencode($estadoAlquiler));
     }
     exit;
 }
