@@ -1,5 +1,7 @@
 $(function () {
 
+    let consultaPrecio = null;
+
     // Consulta el precio de la casa seleccionada mediante AJAX
     $('#IdCasa').on('change', function () {
         const idCasa = $(this).val();
@@ -7,11 +9,16 @@ $(function () {
         $('#PrecioCasa').val('');
         $('#errorPrecio').text('');
 
+        // Cancela la consulta anterior para que no sobrescriba la selección actual
+        if (consultaPrecio !== null) {
+            consultaPrecio.abort();
+        }
+
         if (idCasa === '') {
             return;
         }
 
-        $.ajax({
+        consultaPrecio = $.ajax({
             url: '../../Controller/CasasController.php',
             type: 'GET',
             dataType: 'json',
@@ -23,7 +30,10 @@ $(function () {
                 const precio = Math.round(parseFloat(response.precio));
                 $('#PrecioCasa').val('₡' + precio.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
             },
-            error: function () {
+            error: function (xhr, estado) {
+                if (estado === 'abort') {
+                    return;
+                }
                 $('#errorPrecio').text('No se pudo obtener el precio de la casa seleccionada.');
             }
         });
