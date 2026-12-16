@@ -20,7 +20,7 @@ $alquilerExitoso = ($_GET['alquiler'] ?? '') === 'exitoso';
 
     <main class="container py-5">
         <div class="p-4 p-md-5 mb-4 bg-white rounded-3 shadow-sm">
-            <h1 class="h3 fw-bold mb-1">Consulta de casas</h1>
+            <h1 class="h3 fw-bold mb-1"><i class="bi bi-table me-2" aria-hidden="true"></i>Consulta de casas</h1>
             <p class="text-muted mb-4">Casas con precio mensual entre ₡115.000 y ₡180.000.</p>
 
             <?php if ($alquilerExitoso) { ?>
@@ -34,11 +34,11 @@ $alquilerExitoso = ($_GET['alquiler'] ?? '') === 'exitoso';
                     <table class="table table-striped table-hover align-middle">
                         <thead class="table-primary">
                             <tr>
-                                <th scope="col">Descripción</th>
-                                <th scope="col" class="text-end">Precio mensual</th>
-                                <th scope="col">Usuario del alquiler</th>
-                                <th scope="col" class="text-center">Estado</th>
-                                <th scope="col">Fecha de alquiler</th>
+                                <th scope="col"><i class="bi bi-house-door me-2" aria-hidden="true"></i>Descripción</th>
+                                <th scope="col" class="text-end"><i class="bi bi-cash-stack me-2" aria-hidden="true"></i>Precio mensual</th>
+                                <th scope="col"><i class="bi bi-person me-2" aria-hidden="true"></i>Usuario del alquiler</th>
+                                <th scope="col" class="text-center"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Estado</th>
+                                <th scope="col"><i class="bi bi-calendar-event me-2" aria-hidden="true"></i>Fecha de alquiler</th>
                             </tr>
                         </thead>
                         <tbody>

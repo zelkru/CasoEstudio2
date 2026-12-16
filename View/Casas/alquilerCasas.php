@@ -29,8 +29,8 @@ $mensajeError = $mensajesResultado[$resultado] ?? null;
     <?php MostrarMenu(); ?>
 
     <main class="container py-5">
-        <div class="p-4 p-md-5 mb-4 bg-white rounded-3 shadow-sm">
-            <h1 class="h3 fw-bold mb-1">Alquiler de casas</h1>
+        <div class="tarjeta-formulario w-100 mx-auto p-4 p-md-5 mb-4 bg-white rounded-3 shadow-sm">
+            <h1 class="h3 fw-bold mb-1"><i class="bi bi-key me-2" aria-hidden="true"></i>Alquiler de casas</h1>
             <p class="text-muted mb-4">Seleccione una casa disponible e ingrese el usuario que realiza el alquiler.</p>
 
             <?php if ($mensajeError !== null) { ?>
@@ -40,10 +40,10 @@ $mensajeError = $mensajesResultado[$resultado] ?? null;
             <?php if ($errorConsulta) { ?>
                 <div class="alert alert-danger" role="alert">No se pudo consultar la información de las casas.</div>
             <?php } else { ?>
-                <form action="../../Controller/CasasController.php" method="POST" id="formAlquiler" class="col-lg-6">
+                <form action="../../Controller/CasasController.php" method="POST" id="formAlquiler">
 
                     <div class="mb-3">
-                        <label for="IdCasa" class="form-label">Casa</label>
+                        <label for="IdCasa" class="form-label"><i class="bi bi-house-door me-2" aria-hidden="true"></i>Casa</label>
                         <select id="IdCasa" name="IdCasa" class="form-select">
                             <option value="">Seleccione una casa</option>
                             <?php foreach ($casasDisponibles as $casa) { ?>
@@ -55,17 +55,17 @@ $mensajeError = $mensajesResultado[$resultado] ?? null;
                     </div>
 
                     <div class="mb-3">
-                        <label for="PrecioCasa" class="form-label">Precio mensual</label>
-                        <input type="text" id="PrecioCasa" class="form-control" readonly>
+                        <label for="PrecioCasa" class="form-label"><i class="bi bi-cash-stack me-2" aria-hidden="true"></i>Precio mensual</label>
+                        <input type="text" id="PrecioCasa" class="form-control" readonly tabindex="-1">
                         <div id="errorPrecio" class="text-danger small mt-1"></div>
                     </div>
 
                     <div class="mb-4">
-                        <label for="UsuarioAlquiler" class="form-label">Usuario del alquiler</label>
+                        <label for="UsuarioAlquiler" class="form-label"><i class="bi bi-person me-2" aria-hidden="true"></i>Usuario del alquiler</label>
                         <input type="text" id="UsuarioAlquiler" name="UsuarioAlquiler" class="form-control" maxlength="30">
                     </div>
 
-                    <button type="submit" id="btnAlquilar" name="btnAlquilar" class="btn btn-primary">Alquilar</button>
+                    <button type="submit" id="btnAlquilar" name="btnAlquilar" class="btn btn-primary"><i class="bi bi-check2-circle me-2" aria-hidden="true"></i>Alquilar</button>
 
                 </form>
             <?php } ?>
