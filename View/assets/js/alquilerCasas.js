@@ -20,14 +20,14 @@ $(function () {
 
         consultaPrecio = $.ajax({
             url: '../../Controller/CasasController.php',
-            type: 'GET',
+            type: 'POST',
             dataType: 'json',
             data: {
-                accion: 'precio',
+                action: 'consultarPrecioCasa',
                 idCasa: idCasa
             },
             success: function (response) {
-                const precio = Math.round(parseFloat(response.precio));
+                const precio = Math.round(parseFloat(response.PrecioCasa));
                 $('#PrecioCasa').val('₡' + precio.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
             },
             error: function (xhr, estado) {

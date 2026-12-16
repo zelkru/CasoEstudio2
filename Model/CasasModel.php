@@ -1,57 +1,96 @@
 <?php
+include_once $_SERVER['DOCUMENT_ROOT'] . '/CasoEstudio2/Model/ConfigModel.php';
 
-require_once __DIR__ . '/Conexion.php';
-
-// El usuario y la fecha vienen como null cuando la casa está disponible.
-function ConsultarCasasModel(): array
+function ConsultarCasasModel()
 {
-    return EjecutarConsultaCasasModel('CALL spConsultarCasas()');
-}
+    try{
+        $context = Conectar();
 
-function ConsultarCasasDisponiblesModel(): array
-{
-    return EjecutarConsultaCasasModel('CALL spConsultarCasasDisponibles()');
-}
+        $sql = "CALL spConsultarCasas()";
+        $response = $context -> query($sql);
 
-// El precio viene como texto con dos decimales, o null si la casa no existe.
-function ConsultarPrecioCasaModel(int|string $idCasa): ?string
-{
-    $casas = EjecutarConsultaCasasModel('CALL spConsultarPrecioCasa(?)', 's', (string) $idCasa);
-    return $casas[0]['PrecioCasa'] ?? null;
-}
-
-// Devuelve ALQUILADA, CASA_RESERVADA, CASA_INEXISTENTE o USUARIO_INVALIDO.
-// Los errores de MySQL se pasan al controlador como excepciones.
-function AlquilarCasaModel(int|string $idCasa, string $usuarioAlquiler): string
-{
-    $filas = EjecutarConsultaCasasModel('CALL spAlquilarCasa(?, ?)', 'ss', (string) $idCasa, $usuarioAlquiler);
-    return $filas[0]['Resultado'] ?? throw new UnexpectedValueException('El procedimiento no devolvió el resultado del alquiler.');
-}
-
-function EjecutarConsultaCasasModel(string $sql, string $tipos = '', string ...$parametros): array
-{
-    $context = Conectar();
-    $sentencia = null;
-    $resultado = null;
-
-    try {
-        $sentencia = $context->prepare($sql);
-        if ($parametros !== []) {
-            $sentencia->bind_param($tipos, ...$parametros);
+        $data = [];
+        while($row = $response -> fetch_assoc())
+        {
+            $data[] = $row;
         }
 
-        $sentencia->execute();
-        $resultado = $sentencia->get_result();
-        if ($resultado === false) {
-            throw new UnexpectedValueException('El procedimiento no devolvió un conjunto de resultados.');
-        }
-
-        return $resultado->fetch_all(MYSQLI_ASSOC);
-    } finally {
-        if ($resultado instanceof mysqli_result) {
-            $resultado->free();
-        }
-        $sentencia?->close();
         Cerrar($context);
+        return $data;
+    }
+    catch (Exception $exc) {
+        RegistrarError($exc, "ConsultarCasasModel");
+        return null;
+    }
+}
+
+function ConsultarCasasDisponiblesModel()
+{
+    try{
+        $context = Conectar();
+
+        $sql = "CALL spConsultarCasasDisponibles()";
+        $response = $context -> query($sql);
+
+        $data = [];
+        while($row = $response -> fetch_assoc())
+        {
+            $data[] = $row;
+        }
+
+        Cerrar($context);
+        return $data;
+    }
+    catch (Exception $exc) {
+        RegistrarError($exc, "ConsultarCasasDisponiblesModel");
+        return null;
+    }
+}
+
+function ConsultarPrecioCasaModel($idCasa)
+{
+    try{
+        $context = Conectar();
+
+        $idCasa = $context -> real_escape_string($idCasa);
+
+        $sql = "CALL spConsultarPrecioCasa('$idCasa')";
+        $response = $context -> query($sql);
+
+        $data = null;
+        while($row = $response -> fetch_assoc())
+        {
+            $data = $row;
+        }
+
+        Cerrar($context);
+        return $data;
+    }
+    catch (Exception $exc) {
+        RegistrarError($exc, "ConsultarPrecioCasaModel");
+        return null;
+    }
+}
+
+function AlquilarCasaModel($idCasa, $usuarioAlquiler)
+{
+    try{
+        $context = Conectar();
+
+        // Evita que un apóstrofo en el nombre rompa la consulta o permita inyectar SQL
+        $idCasa = $context -> real_escape_string($idCasa);
+        $usuarioAlquiler = $context -> real_escape_string($usuarioAlquiler);
+
+        $sql = "CALL spAlquilarCasa('$idCasa', '$usuarioAlquiler')";
+        $response = $context -> query($sql);
+
+        $resultado = $response -> fetch_row()[0];
+
+        Cerrar($context);
+        return $resultado;
+    }
+    catch (Exception $exc) {
+        RegistrarError($exc, "AlquilarCasaModel");
+        return null;
     }
 }

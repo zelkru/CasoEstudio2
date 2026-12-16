@@ -1,9 +1,13 @@
-<?php
-require_once __DIR__ . '/../layout.php';
-?>
-<?php IncluirCSS('Menú | Alquiler de casas'); ?>
+<?php include_once '../layout.php'; ?>
+
+<!DOCTYPE html>
+<html lang="es">
+
+<?php IncludeCSS(); ?>
+
 <body class="bg-light">
-    <?php MostrarMenu(); ?>
+
+    <?php MostrarHeader(); ?>
 
     <main class="container py-5">
         <div class="text-center mb-4">
@@ -32,6 +36,9 @@ require_once __DIR__ . '/../layout.php';
     </main>
 
     <?php MostrarFooter(); ?>
-    <?php IncluirJS(); ?>
+
+    <?php IncludeJS(); ?>
+
 </body>
+
 </html>
